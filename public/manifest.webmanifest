@@ -1,0 +1,16 @@
+{
+  "name": "ConvertPod — Chuyển đổi file thông minh",
+  "short_name": "ConvertPod",
+  "description": "Chuyển đổi Ảnh, PDF, Excel, CSV, Word, JSON, YAML, XML, ZIP ngay trên trình duyệt — 100% cục bộ, miễn phí, không giới hạn.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

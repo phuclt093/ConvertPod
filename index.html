@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvertPod — Chuyển đổi file đa năng, siêu tốc &amp; 100% cục bộ</title>
+  <meta name="description" content="Chuyển đổi Ảnh (HEIC, WebP, PNG, JPG, SVG, ICO), PDF (PDF sang ảnh, ghép/tách/xoay), Excel, CSV, Word, JSON, YAML, XML và ZIP ngay trên trình duyệt — không tải file lên server." />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#4f46e5" />
+</head>
+<body>
+  <nav class="suite" aria-label="Bộ công cụ Pod">
+    <a href="https://offitpod.pages.dev">OffitPod</a>
+    <a href="https://snappod.pages.dev">SnapPod</a>
+    <a href="https://keypod.pages.dev">KeyPod</a>
+    <a href="https://fone-browser.pages.dev">Fone</a>
+    <a class="on" href="./">ConvertPod</a>
+  </nav>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="./icon.svg" alt="ConvertPod" width="30" height="30" />
+      <div class="brand-text">
+        <span class="brand-name">ConvertPod</span>
+        <span class="brand-sub">Chuyển đổi file thông minh</span>
+      </div>
+    </a>
+    <div class="privacy-pill" title="Mọi quá trình chuyển đổi diễn ra trực tiếp trên trình duyệt của bạn, không có máy chủ trung gian">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </svg>
+      <span>100% cục bộ · Không tải file lên mạng</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>Thả file vào, đổi định dạng trong tích tắc</h1>
+      <p>Tự nhận diện định dạng <strong>Ảnh, PDF, Excel, Word, JSON/YAML/XML &amp; ZIP</strong> — hỗ trợ xử lý hàng loạt, dán ảnh trực tiếp bằng <kbd>Ctrl+V</kbd>, không quảng cáo và không giới hạn lượt.</p>
+    </section>
+
+    <div class="mode-tabs" role="tablist" aria-label="Chế độ chuyển đổi">
+      <button type="button" class="mode-tab active" data-mode="convert" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>Chuyển đổi thông minh</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="merge-pdf" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        <span>Ghép thành PDF</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="pdf-tools" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+        <span>Tách &amp; Xoay PDF</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="zip" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+        <span>Nén &amp; Giải nén ZIP</span>
+      </button>
+    </div>
+
+    <section class="workspace" id="workspace">
+      <!-- Smart Dropzone -->
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file để chuyển đổi">
+        <input type="file" id="file-input" multiple hidden />
+        <div class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <div class="dz-title" id="dz-title">Kéo thả file vào đây hoặc bấm để chọn</div>
+        <div class="dz-sub" id="dz-sub">Hỗ trợ PNG, JPG, WebP, HEIC, SVG, ICO, PDF, DOCX, XLSX, CSV, JSON, YAML, XML, MD, ZIP · Dán ảnh nhanh bằng <kbd>Ctrl+V</kbd></div>
+        <div class="dz-actions">
+          <button type="button" class="btn primary" id="btn-pick-files">Chọn file từ máy</button>
+          <button type="button" class="btn ghost" id="btn-paste-hint" title="Dán ảnh đang có trong Clipboard">Dán từ Clipboard</button>
+        </div>
+      </div>
+
+      <!-- Mode 1: Universal Converter Queue -->
+      <div class="panel hidden" id="panel-convert">
+        <div class="bar-top">
+          <div class="bar-left">
+            <span class="count-pill" id="convert-count">0 file</span>
+            <div class="quick-target-wrap" id="quick-targets"></div>
+          </div>
+          <div class="bar-right">
+            <button type="button" class="btn sm ghost" id="btn-toggle-opts">⚙ Tùy chỉnh</button>
+            <button type="button" class="btn sm ghost" id="btn-add-more">+ Thêm file</button>
+            <button type="button" class="btn sm primary" id="btn-convert-all">Chuyển tất cả</button>
+            <button type="button" class="btn sm success hidden" id="btn-download-zip">Tải tất cả (.zip)</button>
+            <button type="button" class="btn sm danger-ghost" id="btn-clear-all">Xóa hết</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Options Drawer -->
+        <div class="opts-drawer hidden" id="opts-drawer">
+          <div class="opt-group">
+            <label for="opt-quality">Chất lượng ảnh (JPG/WebP): <strong id="opt-quality-val">90%</strong></label>
+            <input type="range" id="opt-quality" min="40" max="100" step="5" value="90" />
+          </div>
+          <div class="opt-group">
+            <label for="opt-maxwidth">Giới hạn chiều rộng ảnh</label>
+            <select id="opt-maxwidth">
+              <option value="0">Giữ nguyên kích thước gốc</option>
+              <option value="2560">Tối đa 2560px (2K)</option>
+              <option value="1920">Tối đa 1920px (Full HD)</option>
+              <option value="1280">Tối đa 1280px (HD gọn nhẹ)</option>
+              <option value="800">Tối đa 800px (gửi web/Zalo)</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <label for="opt-scale">Độ nét xuất PDF / SVG sang ảnh</label>
+            <select id="opt-scale">
+              <option value="1">1x (nhanh, nhẹ)</option>
+              <option value="1.5">1.5x (cân bằng)</option>
+              <option value="2" selected>2x (sắc nét — Khuyên dùng)</option>
+              <option value="3">3x (siêu nét in ấn)</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <label for="opt-pdf-range">Dải trang PDF (tùy chọn)</label>
+            <input type="text" id="opt-pdf-range" placeholder="Để trống = tất cả (vd: 1-3, 5)" />
+          </div>
+          <div class="opt-group opt-checks">
+            <label class="chk"><input type="checkbox" id="opt-csv-bom" checked /> Thêm UTF-8 BOM cho CSV (mở Excel không lỗi tiếng Việt)</label>
+            <label class="chk"><input type="checkbox" id="opt-json-pretty" checked /> Định dạng đẹp (thụt lề) cho JSON</label>
+          </div>
+        </div>
+
+        <div class="file-list" id="convert-list"></div>
+      </div>
+
+      <!-- Mode 2: Merge to PDF -->
+      <div class="panel hidden" id="panel-merge">
+        <div class="bar-top">
+          <div class="bar-left">
+            <span class="count-pill" id="merge-count">0 file</span>
+            <span class="bar-hint">Dùng nút ▲ ▼ để đổi thứ tự trang trước khi ghép</span>
+          </div>
+          <div class="bar-right">
+            <button type="button" class="btn sm ghost" id="btn-merge-add">+ Thêm PDF / Ảnh</button>
+            <button type="button" class="btn sm primary" id="btn-merge-run">Ghép thành 1 file PDF</button>
+            <button type="button" class="btn sm danger-ghost" id="btn-merge-clear">Xóa hết</button>
+          </div>
+        </div>
+        <div class="file-list" id="merge-list"></div>
+        <div class="result-banner hidden" id="merge-result"></div>
+      </div>
+
+      <!-- Mode 3: Split & Rotate PDF -->
+      <div class="panel hidden" id="panel-pdf-tools">
+        <div class="bar-top">
+          <div class="bar-left">
+            <span class="count-pill" id="pdf-tool-name">Chưa chọn PDF</span>
+            <span class="bar-hint" id="pdf-tool-meta"></span>
+          </div>
+          <div class="bar-right">
+            <button type="button" class="btn sm ghost" id="btn-pdf-change">Chọn PDF khác</button>
+          </div>
+        </div>
+        <div class="pdf-tool-grid">
+          <div class="opt-group">
+            <label for="pt-range">Chọn trang giữ lại (để trống = tất cả)</label>
+            <input type="text" id="pt-range" placeholder="Ví dụ: 1-3, 5, 8-10" />
+          </div>
+          <div class="opt-group">
+            <label for="pt-rotate">Xoay trang</label>
+            <select id="pt-rotate">
+              <option value="0">Giữ nguyên (0°)</option>
+              <option value="90">Xoay phải 90°</option>
+              <option value="180">Xoay ngược 180°</option>
+              <option value="270">Xoay trái 90° (270°)</option>
+            </select>
+          </div>
+          <div class="opt-group opt-checks">
+            <label class="chk"><input type="checkbox" id="pt-split-each" /> Tách mỗi trang thành 1 file PDF riêng (đóng gói thành .zip)</label>
+          </div>
+        </div>
+        <div class="pdf-tool-actions">
+          <button type="button" class="btn primary" id="btn-pdf-run">Xử lý &amp; Tải về</button>
+        </div>
+        <div class="result-banner hidden" id="pdf-tool-result"></div>
+      </div>
+
+      <!-- Mode 4: ZIP Pack & Inspect -->
+      <div class="panel hidden" id="panel-zip">
+        <div class="bar-top">
+          <div class="bar-left">
+            <span class="count-pill" id="zip-status-pill">ZIP</span>
+            <span class="bar-hint" id="zip-status-hint"></span>
+          </div>
+          <div class="bar-right">
+            <button type="button" class="btn sm ghost" id="btn-zip-add">+ Thêm file</button>
+            <button type="button" class="btn sm primary hidden" id="btn-zip-pack">Nén thành file .ZIP</button>
+            <button type="button" class="btn sm danger-ghost" id="btn-zip-clear">Làm mới</button>
+          </div>
+        </div>
+        <div class="zip-name-row hidden" id="zip-name-row">
+          <label for="zip-out-name">Tên file ZIP đầu ra:</label>
+          <input type="text" id="zip-out-name" placeholder="ConvertPod-archive.zip" />
+        </div>
+        <div class="file-list" id="zip-list"></div>
+        <div class="result-banner hidden" id="zip-result"></div>
+      </div>
+    </section>
+
+    <!-- Supported Formats Quick Directory -->
+    <section class="formats-sec" aria-label="Các định dạng hỗ trợ">
+      <div class="sec-head">
+        <h2>Hỗ trợ đầy đủ các nhóm file văn phòng &amp; thiết kế phổ biến</h2>
+        <p>Bấm vào bất kỳ thẻ nào bên dưới để chọn nhanh đúng loại file đó.</p>
+      </div>
+      <div class="fmt-grid">
+        <button type="button" class="fmt-card" data-accept="image/*,.heic,.heif,.svg,.ico,.bmp">
+          <div class="fmt-badge img">Ảnh</div>
+          <h3>Hình ảnh &amp; Icon</h3>
+          <p>PNG, JPG, WebP, AVIF, HEIC (iPhone), SVG, BMP, ICO → PNG, JPG, WebP, ICO đa cỡ, BMP, PDF, Base64.</p>
+        </button>
+        <button type="button" class="fmt-card" data-accept=".pdf,application/pdf">
+          <div class="fmt-badge pdf">PDF</div>
+          <h3>Tài liệu PDF</h3>
+          <p>PDF → ảnh PNG/JPG/WebP nét 2x–3x, trích chữ TXT/HTML, ghép nhiều PDF &amp; ảnh, tách &amp; xoay trang.</p>
+        </button>
+        <button type="button" class="fmt-card" data-accept=".xlsx,.xls,.ods,.csv,.tsv,.json,.yaml,.yml,.xml">
+          <div class="fmt-badge data">Dữ liệu</div>
+          <h3>Excel &amp; Bảng dữ liệu</h3>
+          <p>XLSX, XLS, CSV, JSON, YAML, XML ↔ chuyển chéo linh hoạt, tự thêm UTF-8 BOM cho CSV không lỗi font Excel.</p>
+        </button>
+        <button type="button" class="fmt-card" data-accept=".docx,.md,.markdown,.html,.htm,.txt">
+          <div class="fmt-badge doc">Văn bản</div>
+          <h3>Word &amp; Markdown</h3>
+          <p>DOCX, Markdown, HTML, TXT → PDF tiếng Việt chuẩn A4, HTML trình bày sạch, Markdown hoặc văn bản thuần.</p>
+        </button>
+        <button type="button" class="fmt-card" data-accept=".zip,application/zip" data-switch-mode="zip">
+          <div class="fmt-badge zip">ZIP</div>
+          <h3>Nén &amp; Giải nén</h3>
+          <p>Kéo nhiều file vào nén thành 1 gói .ZIP, hoặc thả file .ZIP để xem danh sách &amp; tải lẻ từng file ngay.</p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>ConvertPod</strong> · Xử lý 100% cục bộ trên trình duyệt · Không lưu trữ file người dùng</span>
+      <nav class="footer-links" aria-label="Hệ sinh thái Pod">
+        <a href="https://offitpod.pages.dev">OffitPod</a>
+        <a href="https://snappod.pages.dev">SnapPod</a>
+        <a href="https://keypod.pages.dev">KeyPod</a>
+        <a href="https://fone-browser.pages.dev">Fone</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

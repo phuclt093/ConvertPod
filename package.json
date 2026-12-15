@@ -1,0 +1,33 @@
+{
+  "name": "convertpod",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ConvertPod — Chuyển đổi file đa năng, siêu tốc, 100% cục bộ trên trình duyệt",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "npm run build && wrangler dev",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "heic2any": "^0.0.4",
+    "js-yaml": "^4.1.0",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
+    "marked": "^15.0.7",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "wrangler": "^4.173.1"
+  }
+}
